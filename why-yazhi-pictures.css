@@ -1,0 +1,29 @@
+@import url("pages.css");
+
+.page-why .strength-row h3 {
+    text-transform: uppercase;
+    letter-spacing: .035em;
+}
+
+.page-why .strength-row:nth-child(even) {
+    background: linear-gradient(90deg, rgba(139, 14, 19, .055), transparent 76%);
+}
+
+@supports (animation-timeline: view()) {
+    .page-why .strength-row {
+        animation: strength-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+
+@keyframes strength-rise {
+    from { opacity: .35; transform: translateX(18px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-why .strength-row {
+        animation: none;
+    }
+}

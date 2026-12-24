@@ -1,0 +1,41 @@
+@import url("pages.css");
+
+.page-director .director-portrait {
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .35);
+}
+
+.page-director .director-work-cta .work-button {
+    min-width: 260px;
+    min-height: 78px;
+    font-size: 17px;
+    box-shadow: 0 0 32px rgba(212, 160, 69, .14);
+}
+
+.page-director .experience-item {
+    transition: transform .28s ease;
+}
+
+.page-director .experience-item:hover {
+    transform: translateX(5px);
+}
+
+@supports (animation-timeline: view()) {
+    .page-director .experience-item,
+    .page-director .detail-block {
+        animation: director-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 34%;
+    }
+}
+
+@keyframes director-rise {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-director .experience-item,
+    .page-director .detail-block {
+        animation: none;
+    }
+}
